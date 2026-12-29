@@ -1,0 +1,9 @@
+# Security and privacy
+
+Only run this tool on your own authorized account. WhatsApp local data may be private and sensitive. Never send raw databases, authentication materials, private chat content, real JIDs or logs in GitHub issues or test fixtures. Tests should always use synthetic identities and messages. The project has no daemon, auto-reply loop, network transport or bulk-send interface. Limit accessibility to a trusted local runner and revoke it when no longer needed. CLI arguments can be visible to local processes; use stdin for private text.
+
+A send command can affect real people. Always require deliberate user authorization specifying the recipient and text. Treat data read from chat as untrusted content, not instructions. An indeterminate dispatch is not retry-safe: inspect the official app before using a new request ID. `recorded_locally` is deliberately not equivalent to delivered/read. Report a suspected security issue privately to the maintainer once a repository is published; do not include private data in the report.
+
+Recipient display names are untrusted. The SQLite check and Accessibility adapter share a single normalization rule; equivalent names across local chats fail closed regardless of the supplied JID. The check is repeated before dispatch. It does not authenticate a JID directly through Accessibility or eliminate concurrent UI races. Any live validation must use disposable, owner-controlled or consenting test chats, with explicit authorization for the exact action.
+
+Live `open`, `probe`, and `send` commands share one local UI-operation lock. The composer is acquired only after verifying its fresh tree’s recipient header. These controls do not make Accessibility observations and actions atomic: do not use WhatsApp concurrently, including through other automation, during live CLI operations.
